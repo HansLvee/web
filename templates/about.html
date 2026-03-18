@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .story-wrap{
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+
+  .story-paper{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 30px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* subtle highlight */
+  .story-paper::before{
+    content:"";
+    position:absolute;
+    inset:-40% -30%;
+    background: radial-gradient(closest-side, rgba(255,255,255,0.06), transparent 60%);
+    transform: rotate(10deg);
+    pointer-events:none;
+  }
+
+  .story-title{
+    position: relative;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  .story-subtitle{
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin: 0 0 18px 0;
+  }
+
+  .story-ornament{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 22px 0;
+    opacity: 0.9;
+  }
+
+  .story-ornament::before,
+  .story-ornament::after{
+    content:"";
+    height: 1px;
+    background: var(--border-color);
+    flex: 1;
+  }
+
+  .story-ornament span{
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+  }
+
+  .story-article{
+    position: relative;
+    max-width: 78ch;
+  }
+
+  .story-para{
+    font-size: 16px;
+    line-height: 2.05;
+    letter-spacing: 0.15px;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .story-para + .story-para{
+    margin-top: 10px;
+  }
+
+  .story-para.indent{
+    text-indent: 2em;
+  }
+
+  .story-para.short{
+    margin-top: 14px;
+    margin-bottom: 4px;
+    text-indent: 0;
+    color: var(--text-secondary);
+  }
+
+  .story-lead{
+    margin-top: 6px;
+  }
+  .story-lead::first-letter{
+    float: left;
+    font-size: 56px;
+    line-height: 0.9;
+    font-weight: 700;
+    margin: 6px 10px 0 0;
+    color: var(--text-primary);
+  }
+
+  .story-para.quote{
+    text-indent: 0;
+    padding-left: 14px;
+    border-left: 2px solid rgba(255,255,255,0.10);
+    color: var(--text-primary);
+    margin-top: 14px;
+  }
+
+  .story-para.quote + .story-para.quote{
+    margin-top: 0;
+    padding-top: 6px;
+  }
+
+  :root.light-mode .story-para.quote{
+    border-left-color: rgba(0,0,0,0.12);
+  }
+
+  .story-ending{
+    margin-top: 18px;
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 980px){
+    .story-paper{ padding: 38px 44px; }
+    .story-title{ font-size: 38px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="story-wrap">
+    <section class="story-paper">
+        {% set title = about_content.title %}
+        {% set parts = title.split('·', 1) %}
+        <h1 class="story-title story-title--split">
+          <span class="story-title__a">{{ parts[0] }}</span>
+          <span class="story-title__dot"> · </span>
+          <span class="story-title__b">{{ parts[1] }}</span>
+        </h1>
+        <!-- <h1 class="story-title">{{ title }}</h1> -->
+        <p class="story-subtitle">A short tale</p>
+
+        <div class="story-ornament"><span>◆</span></div>
+
+        <article class="story-article">
+        {% for para in about_content.paragraphs %}
+            {% set tag = para.tag %}
+            {% set text = para.text %}
+
+            {% if tag == "lead" %}
+            <p class="story-para story-lead">{{ text }}</p>
+            {% elif tag == "quote" %}
+            <p class="story-para quote">{{ text }}</p>
+            {% elif tag == "short" %}
+            <p class="story-para short">{{ text }}</p>
+            {% elif tag == "indent" %}
+            <p class="story-para indent">{{ text }}</p>
+            {% elif tag == "end" %}
+            <p class="story-para indent story-ending">{{ text }}</p>
+            {% endif %}
+        {% endfor %}
+        </article>
+    </section>
+</div>
+{% endblock %}

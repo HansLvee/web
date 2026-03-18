@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/schedule.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="schedule-page">
+  <div class="schedule-header">
+    <h1 class="schedule-title">{{ t('schedule.title') }}</h1>
+    <p class="schedule-desc">{{ t('schedule.desc') }}</p>
+  </div>
+
+  <div class="schedule-toolbar">
+    <div class="day-switch" id="daySwitch" aria-label="Day switch"></div>
+
+    <div class="schedule-meta">
+      <div class="meta-pill">
+        <!-- <span class="meta-label"></span> -->
+        <span class="meta-value">{{ timetable.get('meta', {}).get('term', '-') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule-card">
+    <div class="schedule-table-wrap"
+         id="scheduleRoot"
+         data-timetable='{{ timetable | tojson | safe }}'
+         data-weekdays='{{ {
+           "D01": t("weekday.mon"),
+           "D02": t("weekday.tue"),
+           "D03": t("weekday.wed"),
+           "D04": t("weekday.thu"),
+           "D05": t("weekday.fri"),
+           "D06": t("weekday.sat"),
+           "D07": t("weekday.sun")
+         } | tojson | safe }}'>
+      <div class="schedule-loading">Loading...</div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/schedule.js') }}"></script>
+{% endblock %}

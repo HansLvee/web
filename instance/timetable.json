@@ -1,0 +1,179 @@
+{
+    "meta": {
+        "term": "2026 Spring",
+        "weeks": 17,
+        "dayMapping": "1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday, 7=Sunday",
+        "timeMapping": "1=08:30-09:15, 2=09:20-10:05, 3=10:25-11:10, 4=11:15-12:00, 5=13:50-14:35, 6=14:40-15:25, 7=15:30-16:15, 8=16:30-17:15, 9=17:20-18:05, 10=18:30-19:15, 11=19:20-20:05, 12=20:10-20:55"
+    },
+    "courses": {
+        "C001": {
+            "name": "timetable.course.C001",
+            "teacher": "N/A",
+            "location": "timetable.location.L4301"
+        },
+        "C002": {
+            "name": "timetable.course.C002",
+            "teacher": "timetable.teacher.T001",
+            "location": "timetable.location.L4207"
+        },
+        "C003": {
+            "name": "timetable.course.C003",
+            "teacher": "timetable.teacher.T002",
+            "location": "timetable.location.L3105"
+        },
+        "C103": {
+            "name": "timetable.course.C003",
+            "teacher": "timetable.teacher.T002",
+            "location": "timetable.location.L3109"
+        },
+        "C004": {
+            "name": "timetable.course.C004",
+            "teacher": "timetable.teacher.T003",
+            "location": "timetable.location.L2217"
+        },
+        "C005": {
+            "name": "timetable.course.C005",
+            "teacher": "timetable.teacher.T004",
+            "location": "timetable.location.L2518"
+        },
+        "C105": {
+            "name": "timetable.course.C005",
+            "teacher": "timetable.teacher.T004",
+            "location": "timetable.location.E1415"
+        },
+        "C006": {
+            "name": "timetable.course.C006",
+            "teacher": "timetable.teacher.T005",
+            "location": "timetable.location.L2506"
+        },
+        "C007": {
+            "name": "timetable.course.C007",
+            "teacher": "timetable.teacher.T005",
+            "location": "timetable.location.L1516"
+        },
+        "C008": {
+            "name": "timetable.course.C008",
+            "teacher": "timetable.teacher.T006",
+            "location": "timetable.location.L1319"
+        },
+        "C009": {
+            "name": "timetable.course.C009",
+            "teacher": "timetable.teacher.T007",
+            "location": "timetable.location.L0000"
+        },
+        "C010": {
+            "name": "timetable.course.C010",
+            "teacher": "timetable.teacher.T008",
+            "location": "timetable.location.L0001"
+        },
+        "C011": {
+            "name": "timetable.course.C011",
+            "teacher": "timetable.teacher.T009",
+            "location": "timetable.location.L3109"
+        },
+        "C012": {
+            "name": "timetable.course.C012",
+            "teacher": "timetable.teacher.T010",
+            "location": "timetable.location.L3105"
+        },
+        "C013": {
+            "name": "timetable.course.C013",
+            "teacher": "timetable.teacher.T011",
+            "location": "timetable.location.L3210"
+        },
+        "C014": {
+            "name": "timetable.course.C014",
+            "teacher": "timetable.teacher.T012",
+            "location": "timetable.location.L4309"
+        },
+        "C015": {
+            "name": "timetable.course.C015",
+            "teacher": "timetable.teacher.T013",
+            "location": "timetable.location.L3201"
+        },
+        "C115": {
+            "name": "timetable.course.C015",
+            "teacher": "timetable.teacher.T013",
+            "location": "timetable.location.L3207"
+        },
+        "C016": {
+            "name": "timetable.course.C016",
+            "teacher": "timetable.teacher.T014",
+            "location": "timetable.location.L3206"
+        }
+    },
+    "templates": {
+    "D01": {
+        "P01": [
+          { "courseId": "C015", "span": 2 }
+        ],
+        "P03": [
+          { "courseId": "C002", "span": 2 }
+        ],
+        "P06": [
+          { "courseId": "C003", "span": 2 }
+        ],
+        "P08": [
+          { "courseId": "C004", "span": 2 }
+        ],
+        "P10": [
+          { "courseId": "C014", "span": 3 }
+        ]
+    },
+    "D02": {
+        "P03": [
+          { "courseId": "C006", "span": 2 }
+        ],
+        "P10": [
+          { "courseId": "C010", "span": 3 },
+          { "courseId": "C011", "span": 3 }
+        ]
+    },
+    "D03": {
+        "P01": [
+          { "courseId": "C002", "span": 2 }
+        ],
+        "P03": [
+          { "courseId": "C005", "span": 2 }
+        ],
+        "P06": [
+          { "courseId": "C103", "span": 2 }
+        ],
+        "P08": [
+          { "courseId": "C009", "span": 2 }
+        ],
+        "P10": [
+          { "courseId": "C013", "span": 3 },
+          { "courseId": "C105", "span": 3 }
+        ]
+      },
+    "D04": {
+        "P03": [
+          { "courseId": "C008", "span": 2 }
+        ],
+        "P08": [
+          { "courseId": "C115", "span": 2 }
+        ],
+        "P10": [
+          { "courseId": "C010", "span": 3 },
+          { "courseId": "C012", "span": 3 }
+        ]
+      },
+    "D05": {
+        "P01": [
+          { "courseId": "C002", "span": 2 }
+        ],
+        "P03": [
+          { "courseId": "C007", "span": 2 }
+        ],
+        "P06": [
+          { "courseId": "C004", "span": 2 }
+        ],
+        "P08": [
+          { "courseId": "C016", "span": 2 }
+        ]
+    },
+    "D06": {},
+    "D07": {}
+    }
+}

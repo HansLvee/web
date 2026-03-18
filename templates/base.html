@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title|default(t('title.default')) }}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/font-awesome-4.7.0/css/font-awesome.min.css') }}">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-close" id="sidebar-close">
+            <i class="fa fa-times"></i>
+            <span>{{ t('sidebar.close') }}</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a class="sidebar-item" href="{{ url_for('home') }}"><i class="fa fa-home"></i>{{ t('sidebar.home') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('chat') }}"><i class="fa fa-comments"></i>{{ t('sidebar.chat') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('schedule') }}"><i class="fa fa-calendar"></i>{{ t('sidebar.schedule') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('test') }}"><i class="fa fa-flask"></i>{{ t('sidebar.test') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('log') }}"><i class="fa fa-book"></i>{{ t('sidebar.log') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('about') }}"><i class="fa fa-info-circle"></i>{{ t('sidebar.about') }}</a></li>
+            <li><a class="sidebar-item" href="{{ url_for('login') }}"><i class="fa fa-sign-in"></i>{{ t('sidebar.account') }}</a></li>
+        </ul>
+
+        <div class="sidebar-bottom">
+        <div class="sidebar-lang" id="lang-area">
+        <button type="button" class="sidebar-action" id="lang-open" aria-expanded="false">
+            <i class="fa fa-globe"></i>
+            <span class="sidebar-action-text">{{ t('sidebar.lang') }}</span>
+            <span class="sidebar-action-value">{{ lang }}</span>
+        </button>
+
+        <!-- Popover menu (shows above the button) -->
+        <div class="lang-menu" id="lang-menu" aria-hidden="true">
+        <button type="button"
+                class="lang-option {% if lang == 'en-US' %}active{% endif %}"
+                data-lang="en-US">
+            <span class="lang-name">English</span>
+            <span class="lang-code">en-US</span>
+        </button>
+
+        <button type="button"
+                class="lang-option {% if lang == 'zh-CN' %}active{% endif %}"
+                data-lang="zh-CN">
+            <span class="lang-name">中文</span>
+            <span class="lang-code">zh-CN</span>
+        </button>
+
+        <button type="button"
+                class="lang-option {% if lang == 'ja-JP' %}active{% endif %}"
+                data-lang="ja-JP">
+            <span class="lang-name">日本語</span>
+            <span class="lang-code">ja-JP</span>
+        </button>
+
+        <button type="button"
+                class="lang-option {% if lang == 'ru-RU' %}active{% endif %}"
+                data-lang="ru-RU">
+            <span class="lang-name">Русский</span>
+            <span class="lang-code">ru-RU</span>
+        </button>
+        </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="lang-backdrop" id="lang-backdrop" aria-hidden="true"></div>
+
+    <!-- logo and header -->
+    <header class="site-header">
+        <div class="header-left" id="sidebar-open">
+            <div class="logo">
+                <!-- <i class="fa fa-cube"></i> -->
+                <img 
+                class="logo-img"
+                src="{{ url_for('static', filename='img/favicon.png') }}"
+                alt="TwinPaw">
+            </div>
+            <span class="logo-text">TwinPaw</span>
+        </div>
+
+        <div class="header-spacer"></div>
+
+        <div class="header-right">
+            <div class="mode-toggle" id="modeToggle">
+                <i class="fa fa-moon-o" id="modeIcon"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>{{ t('footer.developed_by') }}</p>
+    </footer>
+
+    <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const sidebarClose = document.getElementById('sidebar-close');
+    const sidebarOpen = document.getElementById('sidebar-open');
+
+    // Open sidebar
+    sidebarOpen.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    });
+
+    // Close sidebar
+    sidebarClose.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+        document.body.style.overflow = '';
+    });
+
+    // light and dark mode toggle
+    const htmlRoot = document.documentElement;
+    const modeToggle = document.getElementById('modeToggle');
+    const modeIcon = document.getElementById('modeIcon');
+    const savedMode = localStorage.getItem('mode') || 'dark';
+
+    if (savedMode === 'light') {
+        htmlRoot.classList.add('light-mode');
+        modeIcon.classList.remove('fa-moon-o');
+        modeIcon.classList.add('fa-sun-o');
+    }
+
+    modeToggle.addEventListener('click', () => {
+        htmlRoot.classList.toggle('light-mode');
+
+        if (htmlRoot.classList.contains('light-mode')) {
+            modeIcon.classList.remove('fa-moon-o');
+            modeIcon.classList.add('fa-sun-o');
+            localStorage.setItem('mode', 'light');
+        } else {
+            htmlRoot.classList.remove('light-mode');
+            modeIcon.classList.remove('fa-sun-o');
+            modeIcon.classList.add('fa-moon-o');
+            localStorage.setItem('mode', 'dark');
+        }
+    });
+
+    (function () {
+        const select = document.getElementById('lang-select');
+        if (!select) return;
+
+        select.addEventListener('change', function () {
+          const lang = select.value;
+
+          // Keep current path + query string, ignore hash (optional)
+          const next = window.location.pathname + window.location.search;
+
+          const url = new URL('{{ url_for("set_language") }}', window.location.origin);
+          url.searchParams.set('lang', lang);
+          url.searchParams.set('next', next);
+
+          window.location.href = url.toString();
+        });
+    })();
+
+    (function () {
+  const openBtn = document.getElementById('lang-open');
+  const menu = document.getElementById('lang-menu');
+  const backdrop = document.getElementById('lang-backdrop');
+  const langArea = document.getElementById('lang-area');
+
+  if (!openBtn || !menu || !backdrop || !langArea) return;
+
+  function openMenu() {
+    menu.classList.add('show');
+    backdrop.classList.add('show');
+    openBtn.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('aria-hidden', 'false');
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMenu() {
+    menu.classList.remove('show');
+    backdrop.classList.remove('show');
+    openBtn.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.classList.contains('show')) closeMenu();
+    else openMenu();
+  });
+
+  // Click outside to close
+  backdrop.addEventListener('click', closeMenu);
+
+  // Prevent clicks inside area from closing via backdrop (safety)
+  langArea.addEventListener('click', function (e) {
+    e.stopPropagation();
+  });
+
+  // Choose language
+  menu.addEventListener('click', function (e) {
+    const opt = e.target.closest('.lang-option');
+    if (!opt) return;
+
+    const lang = opt.getAttribute('data-lang');
+    const next = window.location.pathname + window.location.search;
+
+    const url = new URL('{{ url_for("set_language") }}', window.location.origin);
+    url.searchParams.set('lang', lang);
+    url.searchParams.set('next', next);
+
+    window.location.href = url.toString();
+  });
+
+  // Close on Escape
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+})();
+
+    // festivalCard
+    (function () {
+  function createCanvas() {
+    const c = document.createElement('canvas');
+    c.className = 'symbol-rain-canvas';
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    document.body.appendChild(c);
+
+    function resize() {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize, { passive: true });
+
+    return { canvas: c, ctx: c.getContext('2d'), resize };
+  }
+
+  function rainSymbols(options) {
+    const {
+      kind = 'hearts',
+      accent = '#ff4d6d',
+      durationMs = 2500,
+      count = 90
+    } = options || {};
+
+    const symbolsByKind = {
+      hearts: ['❤','♥','❥','♡'],
+      flowers: ['✿','❀','❁','🌸','🌷'],
+      fireworks: ['✦','✧','✨','✺','✹']
+    };
+
+    const symbols = symbolsByKind[kind] || symbolsByKind.hearts;
+
+    const { canvas, ctx } = createCanvas();
+
+    const W = () => canvas.width;
+    const H = () => canvas.height;
+
+    const particles = Array.from({ length: count }).map(() => ({
+      x: Math.random() * W(),
+      y: -20 - Math.random() * H() * 0.4,
+      vy: 1.6 + Math.random() * 3.2,
+      vx: (Math.random() - 0.5) * 0.7,
+      rot: (Math.random() - 0.5) * 0.8,
+      size: 16 + Math.random() * 18,
+      alpha: 0.85 + Math.random() * 0.15,
+      glyph: symbols[Math.floor(Math.random() * symbols.length)]
+    }));
+
+    const start = performance.now();
+    let last = start;
+
+    function tick(now) {
+      const dt = Math.min(40, now - last);
+      last = now;
+
+      const t = now - start;
+      const fade = Math.max(0, Math.min(1, 1 - (t - (durationMs - 700)) / 700)); // last 700ms fade
+
+      ctx.clearRect(0, 0, W(), H());
+
+      particles.forEach(p => {
+        p.x += p.vx * dt * 0.06;
+        p.y += p.vy * dt * 0.06;
+
+        // gentle drift
+        p.x += Math.sin((p.y / 90)) * 0.18;
+
+        // wrap / respawn
+        if (p.y > H() + 40) {
+          p.y = -30;
+          p.x = Math.random() * W();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha * fade;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+
+        // color: keep accent stable across modes
+        ctx.fillStyle = accent;
+        ctx.font = `${p.size}px system-ui, "Segoe UI Symbol", "Apple Color Emoji", sans-serif`;
+        ctx.fillText(p.glyph, 0, 0);
+
+        ctx.restore();
+      });
+
+      if (t < durationMs) {
+        requestAnimationFrame(tick);
+      } else {
+        canvas.remove();
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Bind click on home card (if exists)
+  document.addEventListener('click', function (e) {
+    const card = e.target.closest('#festivalCard');
+    if (!card) return;
+
+    const kind = card.getAttribute('data-rain') || 'hearts';
+
+    // Read accent from inline CSS var (fallback to default)
+    const accent = getComputedStyle(card).getPropertyValue('--fc-accent').trim() || '#ff4d6d';
+
+    rainSymbols({ kind, accent });
+  });
+})();
+    </script>
+</body>
+</html>

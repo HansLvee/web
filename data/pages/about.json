@@ -1,0 +1,140 @@
+{
+    "en-US": {
+        "title": "TwinPaw · The Promise of the Star Trail",
+        "paragraphs": [
+            {"tag": "lead", "text": "Long, long ago, before cities were built, before machines hummed, and before invisible networks connected the world—the land was a vast and quiet forest."},
+
+            {"tag": "indent", "text": "Rivers ran like silver ribbons through the valleys, mountains slept in the distance, and the night sky shimmered with ancient stars."},
+
+            {"tag": "indent", "text": "Among the creatures of the forest, each lived their own life. Some were swift, some were clever, but few could truly see both the order of the world and the endless possibilities within it."},
+
+            {"tag": "indent", "text": "Until one night, two small paws met beneath the stars."},
+            {"tag": "indent", "text": "Near the snowy edge of the northern woods lived a dog named Halen."},
+            {"tag": "indent", "text": "Halen loved the night sky. He would sit quietly in the snow, watching the stars move slowly above him. In his mind, the sky was like a vast map, where every shining point followed a hidden path."},
+
+            {"tag": "indent", "text": "Deep within the forest stood an ancient oak tree. On its highest branch lived a cat named Dara."},
+            {"tag": "indent", "text": "Dara was different. She loved climbing high and watching the sky change. To her, the stars were not simply lights, they were stories waiting to be discovered."},
+
+            {"tag": "indent", "text": "One autumn night, something extraordinary appeared."},
+            {"tag": "indent", "text": "A star with a long silver tail slowly crossed the sky, glowing brighter than any star the forest had ever seen."},
+            {"tag": "short", "text": "Animals everywhere stopped and looked up."},
+            {"tag": "short", "text": "It was not an ordinary star."},
+            {"tag": "short", "text": "It was a traveling star:"},
+            {"tag": "short", "text": "Halley's Comet."},
+
+            {"tag": "indent", "text": "Halen saw it from the snowy ground."},
+            {"tag": "indent", "text": "Dara saw it from the top of the oak tree."},
+            {"tag": "indent", "text": "As the comet drifted across the sky like a river of light, they met for the very first time."},
+            {"tag": "indent", "text": "Together, they watched the glowing traveler pass overhead."},
+            {"tag": "indent", "text": "Unlike a shooting star that vanished in a moment, this one moved slowly and gracefully, as if the sky itself had come alive."},
+
+            {"tag": "indent", "text": "Halen spoke softly."},
+            {"tag": "quote", "text": "\"This star will not disappear forever."},
+            {"tag": "quote", "text": "It is only traveling along a very long path."},
+            {"tag": "quote", "text": "One day, it will return.\""},
+            
+            {"tag": "indent", "text": "Dara's eyes sparkled."},
+            {"tag": "quote", "text": "\"Then when it comes back,\" she said,"},
+            {"tag": "quote", "text": "\"let's watch it together again.\""},
+            {"tag": "indent", "text": "Halen nodded."},
+
+            {"tag": "indent", "text": "In the snow beneath them, they traced a curved line with their paws—the path of the comet."},
+            {"tag": "indent", "text": "That line became their promise."},
+
+            {"tag": "indent", "text": "From that night on, they began to explore the world together."},
+            {"tag": "indent", "text": "Halen searched patiently for patterns and structure."},
+            {"tag": "indent", "text": "Dara imagined new connections and possibilities."},
+            {"tag": "indent", "text": "With their paws, they drew lines in the snow, in the soil, and across fallen leaves. Slowly, those lines became maps, structures, and a new kind of language."},
+            {"tag": "indent", "text": "The animals of the forest began to seek their help."},
+            {"tag": "indent", "text": "Lost deer found their way home."},
+            {"tag": "indent", "text": "Birds built stronger nests."},
+            {"tag": "indent", "text": "Even rivers seemed to flow more wisely around the stones."},
+            {"tag": "indent", "text": "Little by little, the forest discovered something remarkable."},
+
+            {"tag": "short", "text": "When order meets imagination,"},
+            {"tag": "short", "text": "when logic meets wonder,"},
+            {"tag": "short", "text": "the world becomes easier to understand."},
+            {"tag": "short", "text": "The animals began to call this power:"},
+            {"tag": "short", "text": "TwinPaw"},
+            {"tag": "indent", "text": "Because whenever two paws worked side by side, even the most complicated problems could find a solution."},
+
+            {"tag": "indent", "text": "Many years passed."},
+            {"tag": "indent", "text": "Forests grew into cities."},
+            {"tag": "indent", "text": "The star maps became systems."},
+            {"tag": "indent", "text": "And the lines drawn in the snow turned into invisible networks that connected the world."},
+            {"tag": "indent", "text": "But on clear nights, people still tell the story of the two small paws."},
+            {"tag": "indent", "text": "They say that somewhere in the far reaches of space, Halley's Comet is still traveling along its ancient path."},
+
+            {"tag": "indent", "text": "And one day, when the comet returns to the night sky—"},
+            {"tag": "indent", "text": "Halen and Dara will sit together once more,"},
+            {"tag": "indent", "text": "just as they did the first time,"},
+            {"tag": "indent", "text": "watching it cross the stars."},
+            {"tag": "indent", "text": "Because some promises are like the paths of the stars:"},
+            {"tag": "short", "text": "Long, quiet,"},
+            {"tag": "short", "text": "and certain to return."},
+            {"tag": "end", "text": "And that is the story of TwinPaw."}
+        ]
+    },
+    "zh-CN": {
+        "title": "TwinPaw · 星轨之约",
+        "paragraphs": [
+            {"tag": "lead", "text": "很久很久以前，在世界仍然年轻的时候，大地是一片安静而广阔的森林。河流像银线一样穿过草原，山脉在远处沉睡，夜晚的天空布满古老的星星。"},
+            {"tag": "indent", "text": "森林里的动物们各自生活着，却很少真正理解彼此。有人擅长奔跑，有人善于观察，但没有谁能够同时看见世界的秩序与世界的可能。"},
+            {"tag": "indent", "text": "直到有一天，两只小小的爪子相遇了。"},
+            {"tag": "indent", "text": "在北方的雪地边，住着一只狗，名字叫 Halen。"},
+            {"tag": "indent", "text": "Halen 总是仰望天空。他喜欢记住星星的位置，观察它们移动的轨迹。在他眼里，星空像一张巨大的地图，所有光点都遵循某种看不见的规律。"},
+            {"tag": "indent", "text": "而在森林深处的一棵古老橡树上，住着一只猫，名叫 Dara。"},
+            {"tag": "indent", "text": "Dara 喜欢爬到树顶，看云和星光在天空里变化。她总觉得，宇宙像一本还没被读完的故事书，每一颗星星都是其中的一页。"},
+
+            {"tag": "indent", "text": "一个秋天的夜晚，天空突然变得异常明亮。"},
+            {"tag": "indent", "text": "一颗拖着长长银色尾巴的星星缓缓划过夜空，像一条来自宇宙深处的光之河。森林里的动物们都停下了脚步。"},
+            {"tag": "short", "text": "那是一颗会旅行的星————"},
+            {"tag": "short", "text": "哈雷彗星。"},
+
+            {"tag": "indent", "text": "Halen 在雪地里看见了它。"},
+            {"tag": "indent", "text": "Dara 在树顶上也看见了它。"},
+            {"tag": "indent", "text": "当彗星从天空中央缓缓经过时，他们第一次相遇。"},
+            {"tag": "indent", "text": "他们一起抬头，看着那颗光芒缓慢移动。它不像普通流星那样短暂，而是优雅地穿越整片夜空。"},
+
+            {"tag": "indent", "text": "Halen 轻声说："},
+            {"tag": "quote", "text": "“这颗星不会消失。"},
+            {"tag": "quote", "text": "它只是沿着一条很长很长的轨道旅行。"},
+            {"tag": "quote", "text": "总有一天，它会再回来。”"},
+
+            {"tag": "indent", "text": "Dara 的眼睛亮了起来。"},
+            {"tag": "quote", "text": "“那下一次，它回来时，我们一起再来看吧。”"},
+            {"tag": "indent", "text": "Halen 点了点头。"},
+
+            {"tag": "indent", "text": "他们在雪地上用爪子画下一条弧线——"},
+            {"tag": "indent", "text": "那是彗星的轨迹，也是他们的约定。"},
+
+            {"tag": "indent", "text": "从那天起，他们开始一起研究世界。"},
+            {"tag": "indent", "text": "Halen 用耐心寻找规律。"},
+            {"tag": "indent", "text": "Dara 用想象发现新的可能。"},
+            {"tag": "indent", "text": "他们在雪地、泥土和树叶上留下无数线条。那些线条慢慢变成地图、结构和一种新的语言。"},
+            {"tag": "indent", "text": "迷路的鹿学会了新的路径。"},
+            {"tag": "indent", "text": "建巢的鸟找到了最稳定的枝干。"},
+            {"tag": "indent", "text": "连河流，也学会了更聪明地绕过岩石。"},
+
+            {"tag": "indent", "text": "森林里的动物们渐渐明白："},
+            {"tag": "short", "text": "当秩序遇见创造，"},
+            {"tag": "short", "text": "当逻辑遇见想象，"},
+            {"tag": "short", "text": "世界就会变得更加清晰。"},
+            {"tag": "short", "text": "大家开始把这种力量称为："},
+            {"tag": "short", "text": "TwinPaw"},
+            {"tag": "indent", "text": "因为只要两只爪子并肩前行，再复杂的问题也能找到答案。"},
+
+            {"tag": "indent", "text": "很多很多年过去了。"},
+            {"tag": "indent", "text": "森林变成城市，星图变成系统，雪地里的线条变成了看不见的网络。"},
+            {"tag": "indent", "text": "但每当夜空晴朗的时候，人们仍然会讲起那两只小小爪子的故事。"},
+            {"tag": "indent", "text": "他们说，在遥远的宇宙深处，哈雷彗星正沿着古老的轨道慢慢归来。"},
+            {"tag": "indent", "text": "而当它再次划过天空时——"},
+            {"tag": "indent", "text": "Halen 与 Dara 会再次坐在一起，"},
+            {"tag": "indent", "text": "像第一次那样抬头仰望。"},
+            {"tag": "short", "text": "因为有些约定，就像星星的轨迹一样。"},
+            {"tag": "short", "text": "漫长，安静，"},
+            {"tag": "short", "text": "却一定会再次相遇。"},
+            {"tag": "end", "text": "这就是 TwinPaw 的故事。"}
+        ]
+    }
+}

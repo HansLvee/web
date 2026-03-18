@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<style>
+    .chat-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .username-wrapper {
+        margin-bottom: 10px;
+    }
+
+    #username {
+        padding: 5px;
+        width: 200px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    #message-container {
+        border: 1px solid #eee;
+        padding: 10px;
+        height: 400px;
+        overflow-y: auto;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        background-color: #f9f9f9;
+    }
+
+    #message-container p {
+        color: #666;
+        margin: 0;
+    }
+
+    #message-container div {
+        margin: 5px 0;
+        line-height: 1.5;
+    }
+
+    #message-container strong {
+        color: #2c3e50;
+    }
+
+    .input-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #message-input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    #send-btn {
+        padding: 8px 20px;
+        background: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    #send-btn:hover {
+        background-color: #34495e;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <h1>{{ t('chat.title') }}</h1>
+
+    <div class="username-wrapper">
+        <label for="username">{{ t('chat.nickname_label') }}</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="{{ t('chat.nickname_placeholder') }}"
+            value="{{ random_nickname }}"
+        >
+    </div>
+
+    <div id="message-container">
+        <p>{{ t('chat.welcome') }}</p>
+    </div>
+
+    <div class="input-wrapper">
+        <input
+            type="text"
+            id="message-input"
+            placeholder="{{ t('chat.message_placeholder') }}"
+        >
+        <button id="send-btn">{{ t('chat.send') }}</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+
+<script>
+    const socket = io();
+
+    const messageContainer = document.getElementById('message-container');
+    const messageInput = document.getElementById('message-input');
+    const sendBtn = document.getElementById('send-btn');
+    const usernameInput = document.getElementById('username');
+
+    sendBtn.addEventListener('click', sendMessage);
+    messageInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+        const username = usernameInput.value.trim() || '{{ t("chat.anonymous") }}';
+        const message = messageInput.value.trim();
+        if (message) {
+            socket.emit('send_message', { username, message });
+            messageInput.value = '';
+        }
+    }
+
+    socket.on('receive_message', (data) => {
+        const messageElement = document.createElement('div');
+        messageElement.style.margin = '5px 0';
+        messageElement.innerHTML = `<strong>${data.username}</strong>:<span>${data.message}</span>`;
+        messageContainer.appendChild(messageElement);
+        messageContainer.scrollTop = messageContainer.scrollHeight;
+    });
+</script>
+{% endblock %}

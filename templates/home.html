@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+    <style>
+        .guide-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .guide-container{
+    display:flex;
+    flex-direction:column;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .group{
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+  }
+
+  .group-title{
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-left: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  /* 固定断点列数 */
+  .grid{
+    display:grid;
+    width:100%;
+    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1500px){
+    .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 520px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (hover: none) and (pointer: coarse) and (max-width: 980px){
+    .grid{ gap: 10px; }
+  }
+
+  .group-item{
+    display:block;
+    max-width:100%;
+    min-width:0;
+    overflow-wrap:anywhere;
+    word-break: break-word;
+
+    padding: 14px 16px;
+    border-radius: 14px;
+
+    text-decoration:none;
+    color: var(--text-primary);
+    font-weight: 650;
+    letter-spacing: 0.1px;
+
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+
+    transition: transform .22s cubic-bezier(0.16,1,0.3,1),
+                box-shadow .22s ease,
+                border-color .22s ease,
+                background-color .22s ease,
+                color .22s ease;
+  }
+
+  :root.light-mode .group-item{
+    background: rgba(255,255,255,0.75);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+  }
+
+  .group-item:hover{
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border-color));
+    background: color-mix(in srgb, var(--accent) 18%, rgba(255,255,255,0.03));
+    box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+  }
+
+  .group-item:active{
+    transform: translateY(0) scale(0.99);
+  }
+
+  .group-item::after{
+    content: "";
+    float: right;
+    opacity: 0.55;
+    color: var(--text-secondary);
+    transition: opacity .22s ease, transform .22s ease, color .22s ease;
+  }
+
+  .group-item:hover::after{
+    opacity: 0.9;
+    color: var(--text-primary);
+    transform: translateX(1px);
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1>{{ t('home.hello') }}</h1>
+    <p>{{ t('home.desc') }}</p>
+    
+    <br><br>
+
+    <!-- festival card -->
+    <div class="festival-card" id="festivalCard"
+    style="--fc-accent:#ff4d6d; --fc-accent-2:#ffd1dc;"
+    data-rain="hearts"
+    >
+    <div class="festival-badge"><span>{{ t('festival_card.badge') }}</span></div>
+    <div class="festival-title">{{ t('festival_card.title') }}</div>
+    <div class="festival-desc">{{ t('festival_card.desc') }}<br></div>
+
+    <div class="festival-cta">
+        <span class="dot"></span>
+        <span>{{ t('festival_card.button') }}</span>
+    </div>
+    </div>
+
+    <br><br>
+
+    <div class="guide-container">
+        {% for category in categories %}
+        <div class="group">
+            <h2 class="group-title">{{ t('bookmarks_cat.' ~ category.key) }}</h2>
+            <div class="grid">
+                {% for item in category.links %}
+                <div>
+                <a href="{{ item.url }}"
+                class="group-item"
+                target="_blank"
+                rel="noopener noreferrer">{{ item.name }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Staggered fade-in animation
+        const groups = document.querySelectorAll('.group');
+        const delay = 0.12;
+        groups.forEach((item, index) => {
+            setTimeout(() => {
+                item.style.animationDelay = (index * delay + 0.1).toFixed(2) + 's';
+            }); // Delay each group by 300ms
+        });
+    </script>
+{% endblock %}

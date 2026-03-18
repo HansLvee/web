@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "key": "dev",
+      "links": [
+        { "name": "GitHub", "url": "https://github.com" },
+        { "name": "Stack Overflow", "url": "https://stackoverflow.com" }
+      ]
+    },
+    {
+      "key": "ai",
+      "links": [
+        { "name": "ChatGPT", "url": "https://chatgpt.com" },
+        { "name": "Github Copilot", "url": "https://copilot.github.com" },
+        { "name": "Cursor", "url": "https://cursor.com" },
+        { "name": "Claude", "url": "https://claude.com" },
+        { "name": "Gemini", "url": "https://gemini.google.com" },
+        { "name": "DeepSeek", "url": "https://chat.deepseek.com" },
+        { "name": "DouBao", "url": "https://www.doubao.com/" }
+
+      ]
+    },
+    {
+      "key": "coding",
+      "links": [
+        { "name": "Codeforces", "url": "https://codeforces.com" },
+        { "name": "Leetcode(CN)", "url": "https://leetcode.cn" },
+        { "name": "Codewars", "url": "https://www.codewars.com" },
+        { "name": "Luogu", "url": "https://www.luogu.com.cn" },
+        { "name": "Nowcoder", "url": "https://ac.nowcoder.com" },
+        { "name": "OI Wiki", "url": "https://oi-wiki.org" }
+
+
+      ]
+    },
+    {
+      "key": "math",
+      "links": [
+        { "name": "Wolfram Alpha", "url": "https://www.wolframalpha.com" },
+        { "name": "Desmos", "url": "https://www.desmos.com/calculator" },
+        { "name": "GeoGebra", "url": "https://mat.geogebra.org" },
+        { "name": "Math Is Fun", "url": "https://www.mathsisfun.com" }
+      ]
+    },
+    {
+      "key": "game",
+      "links": [
+        { "name": "Game of Life", "url": "https://playgameoflife.com" },
+        { "name": "2048", "url": "https://2048.gg" },
+        { "name": "MineSwifter", "url": "https://mineswifter.com" },
+        { "name": "Tetris", "url": "https://v2fy.com/game/tetris" },
+        { "name": "Car Journey", "url": "https://bruno-simon.com" },
+        { "name": "Chess", "url": "https://www.chess.com" }
+      ]
+    },
+    {
+      "key": "other",
+      "links": [
+        { "name": "S.H.I.T Journal", "url": "https://shitjournal.org" },
+        { "name": "Fake Update", "url": "https://fakeupdate.net" },
+        { "name": "Bullshit Generator", "url": "https://suulnnka.github.io/BullshitGenerator" },
+        { "name": "This Person Does Not Exist", "url": "https://thispersondoesnotexist.com" },
+        { "name": "Last Words", "url": "https://planecrashinfo.com" }
+      ]
+    }
+  ]
+}

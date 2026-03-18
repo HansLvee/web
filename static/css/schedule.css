@@ -1,0 +1,186 @@
+.schedule-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.schedule-header {
+  margin-bottom: 14px;
+}
+
+.schedule-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.schedule-desc {
+  color: var(--text-secondary);
+}
+
+.schedule-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+
+.day-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.day-btn {
+  border: 1px solid var(--border-color);
+  background: var(--card-secondary);
+  color: var(--text-primary);
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.day-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-color));
+}
+
+.day-btn.active {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border-color));
+  background: color-mix(in srgb, var(--accent) 18%, var(--card-secondary));
+}
+
+.day-btn .day-code {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.schedule-meta {
+  display: flex;
+  gap: 10px;
+}
+
+.meta-pill {
+  border: 1px solid var(--border-color);
+  background: var(--card-secondary);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+
+.meta-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-right: 8px;
+}
+
+.meta-value {
+  font-weight: 650;
+}
+
+.schedule-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.schedule-table-wrap {
+  overflow: auto;
+}
+
+.schedule-loading {
+  padding: 12px;
+  color: var(--text-secondary);
+}
+
+/* Table */
+.tt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 760px;
+}
+
+.tt th, .tt td {
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tt thead th {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  font-weight: 750;
+}
+
+.tt thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+.tt tbody th {
+  position: sticky;
+  left: 0;
+  background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+  width: 84px;
+  font-weight: 750;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* rounded corners */
+.tt thead th:first-child { border-top-left-radius: 10px; }
+.tt thead th:last-child  { border-top-right-radius: 10px; }
+.tt tbody tr:last-child th { border-bottom-left-radius: 10px; }
+.tt tbody tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+
+/* 3 category columns */
+.col-name { width: 40%; }
+.col-loc  { width: 30%; }
+.col-tea  { width: 30%; }
+
+/* course card inside td */
+.course {
+  /* border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border-color));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 12px;
+  padding: 10px 10px; */
+
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.course-title {
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.course-sub {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
